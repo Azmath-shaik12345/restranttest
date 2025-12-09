@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+
+class MenuItem
+{
+    public string Name { get; set; }
+    public double Price { get; set; }
+
+    public MenuItem(string name, double price)
+    {
+        Name = name;
+        Price = price;
+    }
+}
+
+class Restaurant
+{
+    public string Name { get; set; }
+    private List<MenuItem> Menu = new List<MenuItem>();
+
+    public Restaurant(string name)
+    {
+        Name = name;
+    }
+
+    public void AddMenuItem(MenuItem item)
+    {
+        Menu.Add(item);
+    }
+
+    public void ShowMenu()
+    {
+        Console.WriteLine($"--- {Name} Menu ---");
+        for (int i = 0; i < Menu.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}. {Menu[i].Name} - ${Menu[i].Price}");
+        }
+    }
+
+    public double TakeOrder()
+    {
+        ShowMenu();
+        Console.Write("\nEnter item number to order: ");
+        int choice = int.Parse(Console.ReadLine());
+
+        if (choice < 1 || choice > Menu.Count)
+        {
+            Console.WriteLine("Invalid choice!");
+            return 0;
+        }
+
+        MenuItem selected = Menu[choice - 1];
+        Console.WriteLine($"You ordered: {selected.Name} - ${selected.Price}");
+        return selected.Price;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Restaurant rest = new Restaurant("My Restaurant");
+
+        // Add menu items
+        rest.AddMenuItem(new MenuItem("Burger", 5.99));
+        rest.AddMenuItem(new MenuItem("Pizza", 8.50));
+        rest.AddMenuItem(new MenuItem("Pasta", 7.25));
+
+        // Take order
+        double cost = rest.TakeOrder();
+        Console.WriteLine($"\nTotal cost: ${cost}");
+    }
+}
